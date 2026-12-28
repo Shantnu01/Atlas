@@ -1,0 +1,133 @@
+2026-12-28 14:04:11,428 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:04:13,295 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:04:13,728 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:04:13,738 - WARNING-youtube_transcript failed (TypeError): YouTubeTranscriptApi.fetch() got an unexpected keyword argument 'language'. Did you mean 'languages'?
+2026-12-28 14:04:14,304 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-28 14:04:15,463 - INFO-HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:04:15,468 - INFO-Retrying request in 5.000000 seconds (retry 1 of 2)
+2026-12-28 14:04:21,148 - INFO-HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:04:21,148 - INFO-Retrying request in 5.000000 seconds (retry 2 of 2)
+2026-12-28 14:04:27,084 - INFO-HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:04:27,783 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:04:28,512 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:04:28,992 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:04:30,694 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:04:30,704 - WARNING-analyze_image failed (ValueError): Unsupported image format
+2026-12-28 14:04:30,840 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:04:30,842 - INFO-Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2026-12-28 14:04:33,985 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:04:33,986 - INFO-Retrying request to /openai/v1/chat/completions in 1.000000 seconds
+2026-12-28 14:04:35,517 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:04:35,521 - INFO-extract_zip called: attachment
+2026-12-28 14:04:35,522 - WARNING-extract_zip failed (ValueError): Expected .zip file.
+2026-12-28 14:04:35,657 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:04:35,657 - INFO-Retrying request to /openai/v1/chat/completions in 2.000000 seconds
+2026-12-28 14:04:38,460 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:04:38,603 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:04:38,604 - INFO-Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2026-12-28 14:04:43,417 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:04:43,540 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:04:43,541 - INFO-Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2026-12-28 14:04:46,655 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:04:46,655 - INFO-Retrying request to /openai/v1/chat/completions in 1.000000 seconds
+2026-12-28 14:04:48,417 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:04:48,587 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:04:48,587 - INFO-Retrying request to /openai/v1/chat/completions in 6.000000 seconds
+2026-12-28 14:04:54,801 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:04:54,802 - INFO-Retrying request to /openai/v1/chat/completions in 2.000000 seconds
+2026-12-28 14:04:57,260 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:04:58,614 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:04:58,614 - INFO-Retrying request to /openai/v1/chat/completions in 6.000000 seconds
+2026-12-28 14:05:04,831 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:05:04,833 - INFO-Retrying request to /openai/v1/chat/completions in 6.000000 seconds
+2026-12-28 14:05:11,468 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:05:12,674 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:05:12,675 - INFO-Retrying request to /openai/v1/chat/completions in 32.000000 seconds
+2026-12-28 14:05:45,528 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:05:45,681 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:05:45,683 - INFO-Retrying request to /openai/v1/chat/completions in 2.000000 seconds
+2026-12-28 14:05:48,688 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-28 14:05:49,740 - INFO-HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:05:49,740 - INFO-Retrying request in 5.000000 seconds (retry 1 of 2)
+2026-12-28 14:05:55,407 - INFO-HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:05:55,411 - INFO-Retrying request in 5.000000 seconds (retry 2 of 2)
+2026-12-28 14:06:01,119 - INFO-HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:06:01,610 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:06:01,619 - WARNING-youtube_transcript failed (TypeError): YouTubeTranscriptApi.fetch() got an unexpected keyword argument 'language'. Did you mean 'languages'?
+2026-12-28 14:06:01,771 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:06:01,771 - INFO-Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2026-12-28 14:06:06,191 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:06:06,206 - WARNING-youtube_transcript failed (TypeError): YouTubeTranscriptApi.fetch() got an unexpected keyword argument 'language'. Did you mean 'languages'?
+2026-12-28 14:06:06,363 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:06:06,363 - INFO-Retrying request to /openai/v1/chat/completions in 9.000000 seconds
+2026-12-28 14:06:16,113 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:06:16,118 - WARNING-youtube_transcript failed (TypeError): YouTubeTranscriptApi.fetch() got an unexpected keyword argument 'language'. Did you mean 'languages'?
+2026-12-28 14:06:16,259 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:06:16,260 - INFO-Retrying request to /openai/v1/chat/completions in 9.000000 seconds
+2026-12-28 14:06:26,031 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:06:27,315 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:06:27,316 - INFO-Retrying request to /openai/v1/chat/completions in 18.000000 seconds
+2026-12-28 14:06:45,916 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:06:46,391 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:06:47,700 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:06:47,701 - INFO-Retrying request to /openai/v1/chat/completions in 21.000000 seconds
+2026-12-28 14:07:09,353 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:07:10,545 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:07:10,546 - INFO-Retrying request to /openai/v1/chat/completions in 37.000000 seconds
+2026-12-28 14:07:48,429 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:07:48,545 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:07:48,546 - INFO-Retrying request to /openai/v1/chat/completions in 8.000000 seconds
+2026-12-28 14:07:58,034 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:07:58,169 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:07:58,170 - INFO-Retrying request to /openai/v1/chat/completions in 1.000000 seconds
+2026-12-28 14:08:00,460 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:08:00,565 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:08:00,566 - INFO-Retrying request to /openai/v1/chat/completions in 5.000000 seconds
+2026-12-28 14:08:06,215 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:08:07,582 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:08:07,583 - INFO-Retrying request to /openai/v1/chat/completions in 10.000000 seconds
+2026-12-28 14:08:17,916 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:08:17,925 - WARNING-transcribe_audio failed (FileNotFoundError): File not found
+2026-12-28 14:08:18,077 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:08:18,077 - INFO-Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2026-12-28 14:08:22,541 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:08:23,070 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:08:23,670 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:08:23,806 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:08:23,807 - INFO-Retrying request to /openai/v1/chat/completions in 5.000000 seconds
+2026-12-28 14:08:28,950 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:08:28,951 - INFO-Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2026-12-28 14:08:32,455 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:08:33,595 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:08:33,596 - INFO-Retrying request to /openai/v1/chat/completions in 14.000000 seconds
+2026-12-28 14:08:48,457 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:08:49,573 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:08:49,574 - INFO-Retrying request to /openai/v1/chat/completions in 32.000000 seconds
+2026-12-28 14:09:22,223 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:09:23,449 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:09:23,450 - INFO-Retrying request to /openai/v1/chat/completions in 48.000000 seconds
+2026-12-28 14:10:12,453 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:10:13,904 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
+2026-12-28 14:10:15,062 - INFO-HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:10:15,064 - INFO-Retrying request in 5.000000 seconds (retry 1 of 2)
+2026-12-28 14:10:20,867 - INFO-HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:10:20,868 - INFO-Retrying request in 5.000000 seconds (retry 2 of 2)
+2026-12-28 14:10:26,670 - INFO-HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:10:28,334 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:10:28,343 - INFO-read_text called: /shared/attachment.txt
+2026-12-28 14:10:28,345 - WARNING-read_text failed (ValueError): Access outside attachments is prohibitted
+2026-12-28 14:10:28,851 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:10:30,180 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:10:30,181 - INFO-Retrying request to /openai/v1/chat/completions in 19.000000 seconds
+2026-12-28 14:10:50,040 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:10:50,059 - INFO-read_text called: /shared/attachment.py
+2026-12-28 14:10:50,061 - WARNING-read_text failed (ValueError): Access outside attachments is prohibitted
+2026-12-28 14:10:50,147 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:10:50,147 - INFO-Retrying request to /openai/v1/chat/completions in 18.000000 seconds
+2026-12-28 14:11:08,311 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:11:08,311 - INFO-Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2026-12-28 14:11:11,924 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-28 14:11:11,937 - INFO-read_text called: attachment.py
+2026-12-28 14:11:11,940 - WARNING-read_text failed (ValueError): Expected .txt file.
+2026-12-28 14:11:12,048 - INFO-HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-28 14:11:12,049 - INFO-Retrying request to /openai/v1/chat/completions in 15.000000 seconds

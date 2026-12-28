@@ -8,7 +8,7 @@ load_dotenv()
 primary =ChatGroq(
         model="openai/gpt-oss-120b",
         temperature=0.7,
-        max_retries=2,
+        max_retries=0,
         timeout=30
     )
 

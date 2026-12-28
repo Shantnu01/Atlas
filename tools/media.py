@@ -122,7 +122,7 @@ def youtube_transcript(vedio_id:str)->dict:
   try:
      transcript = youtube_client.fetch(
         vedio_id,
-        language=["en"]
+        languages=["en"]
      )
      return {
         "vedio_id":vedio_id,
