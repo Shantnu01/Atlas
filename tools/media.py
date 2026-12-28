@@ -14,6 +14,7 @@ import mimetypes
 from pathlib import Path
 from langchain_core.tools import tool
 from tools.documents import validate_path
+from .documents import validate_path
 from langchain_core.messages import HumanMessage
 from config import get_vision_llm, get_llm
 from faster_whisper import WhisperModel
@@ -93,27 +94,6 @@ def transcribe_audio(file_path:str)->dict:
 
       path = validate_path(file_path,ext)
 
-      import os
-      google_key = os.getenv("GOOGLE_API_KEY")
-      if google_key:
-         try:
-            from google import genai
-            from google.genai import types
-            mime = mimetypes.guess_type(path.name)[0] or "audio/mpeg"
-            gclient = genai.Client(api_key=google_key)
-            resp = gclient.models.generate_content(
-               model=os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
-               contents=[
-                  types.Part.from_bytes(data=path.read_bytes(), mime_type=mime),
-                  "Transcribe this audio recording accurately word for word. Return only the transcript.",
-               ],
-            )
-            text = (getattr(resp, "text", None) or "").strip()
-            if text:
-               return {"filename": path.name, "transcript": text}
-         except Exception as g_exc:
-            logger.warning("Gemini audio failed (%s): %s", type(g_exc).__name__, g_exc)
-
       model = get_whisper()
 
       segments,info=model.transcribe(
@@ -136,16 +116,16 @@ def transcribe_audio(file_path:str)->dict:
       
       
 @tool
-def youtube_transcript(video_id:str)->dict:
+def youtube_transcript(vedio_id:str)->dict:
   """Retrieve English subtitles using an 11-character YouTube video ID."""
 
   try:
      transcript = youtube_client.fetch(
-        video_id,
+        vedio_id,
         languages=["en"]
      )
      return {
-        "video_id":video_id,
+        "vedio_id":vedio_id,
         "transcript":" ".join(
            segment.text for segment in transcript),
         "segments":transcript.to_raw_data()
@@ -292,10 +272,32 @@ def chess_best_move(fen:str)->dict:
    
    
 
+@tool
+def analyze_youtube(url:str,question:str)->dict:
+   """Analyze a YouTube video directly using Gemini when subtitles are unavailable or visual details are needed."""
+   try:
+      import os
+      from google import genai
+      from google.genai import types
+
+      client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
+      resp = client.models.generate_content(
+         model=os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
+         contents=[
+            types.Part(file_data=types.FileData(file_uri=url)),
+            question,
+         ],
+      )
+      return {"url": url, "answer": (getattr(resp, "text", None) or "").strip()}
+   except Exception as exc:
+      return tool_error("analyze_youtube", type(exc).__name__, str(exc))
+
+
 MEDIA_TOOLS = [
     analyze_image,
     transcribe_audio,
     youtube_transcript,
+    analyze_youtube,
     analyze_video,
     chess_best_move
 ]    

@@ -1,19 +1,8 @@
 from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode
 from langchain_core.messages import ToolMessage, HumanMessage, SystemMessage
-from config import get_llm
-import re
-
-
-def _extract_text(content) -> str:
-    if isinstance(content, str):
-        return content
-    if isinstance(content, list):
-        return "\n".join(
-            str(b.get("text", "")) for b in content
-            if isinstance(b, dict) and b.get("type") == "text"
-        )
-    return str(content) if content is not None else ""
+import time
+from config import get_llm, ollama_llm
 from prompts import SYSTEM_PROMPT
 from state import AgentState
 from tools.web import WEB_TOOLS
@@ -35,14 +24,14 @@ TOOLS = [
 llm = get_llm()
 llm_with_tools = llm.bind_tools(TOOLS) if TOOLS else llm
 
-verification_llm = llm.with_structured_output(
+verification_llm = ollama_llm.with_structured_output(
     VerificationResult
 )
 
 def initialize(state: AgentState) -> dict:
     """Initialize agent state from the input question."""
     question = state.get("question") or input("Enter your query: ")
-    max_attempts = state.get("max_attempts", 10)
+    max_attempts = state.get("max_attempts", 5)
     tool_names = ", ".join(t.name for t in TOOLS) if TOOLS else "None"
 
     messages = SYSTEM_PROMPT.format_messages(
@@ -63,9 +52,24 @@ def initialize(state: AgentState) -> dict:
     }
 
 
+def _trim_messages(messages: list, keep_last: int = 2, max_old_chars: int = 400) -> list:
+    """Keep system/user prompt and recent messages full; trim older tool outputs."""
+    if len(messages) <= keep_last + 2:
+        return messages
+    head = messages[:2]
+    middle = []
+    for msg in messages[2:-keep_last]:
+        if getattr(msg, "type", None) == "tool" and isinstance(msg.content, str) and len(msg.content) > max_old_chars:
+            middle.append(msg.model_copy(update={"content": msg.content[:max_old_chars] + "... [trimmed]"}))
+        else:
+            middle.append(msg)
+    return head + middle + messages[-keep_last:]
+
+
 def reason(state: AgentState) -> dict:
     """Invoke the LLM on the current message history."""
-    response = llm_with_tools.invoke(state["messages"])
+    time.sleep(10)
+    response = llm_with_tools.invoke(_trim_messages(state["messages"]))
     attempts = state.get("attempts", 0) + 1
 
     return {
@@ -116,7 +120,7 @@ def check_verification(state: AgentState) -> str:
 
 def verify_answer(state:AgentState)->dict:
     
-    draft = _extract_text(state["messages"][-1].content)
+    draft = state["messages"][-1].content
 
     evidence = [
         {
@@ -126,6 +130,7 @@ def verify_answer(state:AgentState)->dict:
         for  message in state["messages"]
         if isinstance(message,ToolMessage)
     ]
+    time.sleep(10)
     result = verification_llm.invoke([
         SystemMessage(content="""
         Verify the draft answer against the question and evidence.
@@ -167,14 +172,20 @@ def retry_answer(state:AgentState)->dict:
 
 
 def failed(state: AgentState) -> dict:
+    draft = state.get("draft_answer", "")
+    if not draft:
+        for msg in reversed(state.get("messages", [])):
+            if getattr(msg, "type", None) == "ai" and isinstance(msg.content, str) and msg.content.strip():
+                draft = msg.content.strip()
+                break
     return {
         "verified": False,
-        "final_answer": ""
+        "final_answer": draft
     }
 
 def format_answer(state: AgentState) -> dict:
 
-    response = llm.invoke([
+    response = ollama_llm.invoke([
         SystemMessage(content="""
         Format the verified answer exactly as requested.
 
@@ -193,10 +204,8 @@ def format_answer(state: AgentState) -> dict:
         """)
     ])
 
-    text = _extract_text(response.content).strip()
-    text = re.sub(r"^\s*final\s*answer\s*:\s*", "", text, flags=re.IGNORECASE).strip()
     return {
-        "final_answer": text
+        "final_answer": response.content.strip()
     }
 
 

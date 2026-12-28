@@ -23,8 +23,8 @@ SYSTEM_PROMPT = ChatPromptTemplate.from_messages([
     3. For YouTube videos, extract the video ID and use
        youtube_transcript.
     4. For attached videos, use analyze_video.
-    5. If subtitles are unavailable, analyze available local
-       video or transcribe its audio.
+    5. If subtitles are unavailable or the question is visual, use
+       analyze_youtube with the YouTube URL and question.
     6. For chessboard images, use analyze_image to extract
        the FEN position, then call chess_best_move.
     7. If FEN is already provided, directly call chess_best_move.

@@ -5,6 +5,7 @@ from agent import graph
 from time import perf_counter
 import json
 import os
+import time
 import requests
 from dotenv import load_dotenv
 
@@ -21,11 +22,6 @@ def fetch_questions():
 def download_attachment(task_id, file_name):
     if not file_name:
         return ""
-
-    base_name = Path(file_name).name
-    for candidate in (ATTACHMENTS_DIR / f"{task_id}_{base_name}", ATTACHMENTS_DIR / base_name):
-        if candidate.is_file() and candidate.stat().st_size > 0:
-            return candidate.name
 
     try:
         response = get_with_retry(
@@ -60,6 +56,7 @@ def run_benchmark():
                     task_id,
                     item["file_name"]
                 )
+
                 if path:
                     question += f"\nAttachment: {path}"
 
@@ -67,7 +64,7 @@ def run_benchmark():
                 "question": question
             })
 
-            answer = response["final_answer"]
+            answer = response.get("final_answer", "")
             error = None
 
         except Exception as exc:
@@ -84,6 +81,7 @@ def run_benchmark():
         save_results(results)
 
         print(f"{len(results)}/{len(questions)}: {answer}")
+        time.sleep(3)
 
     return results
 
@@ -100,6 +98,7 @@ def load_results():
         return []
 
 import os
+import time
 import requests
 from dotenv import load_dotenv
 
@@ -131,15 +130,10 @@ def submit_answers(username, agent_code, answers):
     return response.json()
 
 if __name__ == "__main__":
-    import sys
 
     results = load_results()
-    if not results or "--fresh" in sys.argv:
+    if not results:
         results = run_benchmark()
-
-    if "--no-submit" in sys.argv:
-        print(f"Saved {len(results)} results to results.json (skipping submit).")
-        sys.exit(0)
 
     score = submit_answers(
         username=os.getenv("HF_USERNAME"),

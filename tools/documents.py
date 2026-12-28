@@ -149,12 +149,13 @@ def read_csv(file_path:str)->dict:
 
 @tool
 def read_text(file_path:str)->dict:
- """Read content from an attached text or code file."""
+ """Read content from an attached text file."""
  logger.info("read_text called: %s", file_path)
  try:
+    
         ext = Path(file_path).suffix.lower()
-        if ext not in {".txt", ".py", ".md", ".json", ".log"}:
-            raise ValueError(f"Expected text/code file, got {ext}.")
+        if ext not in {".txt", ".py"}:
+            raise ValueError(f"Expected .txt or .py file, got {ext}.")
         path = validate_path(file_path, ext)
 
         content = path.read_text(encoding="utf-8")

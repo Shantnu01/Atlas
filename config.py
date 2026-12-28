@@ -2,30 +2,48 @@ import os
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_core.language_models.chat_models import BaseChatModel
-from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_openai import ChatOpenAI
 
 load_dotenv()
-primary = ChatGoogleGenerativeAI(
-    model=os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
+
+primary = ChatGroq(
+    model="qwen/qwen3.8-27b",
+    temperature=0.2,
     max_retries=0,
     timeout=30,
 )
 
-fallback = ChatOpenAI(
-    model=os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini"),
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY"),
-    temperature=0,
-    max_tokens=1024,
-    max_retries=1,
+mistral_fallback = ChatOpenAI(
+    model="mistral-small-latest",
+    base_url="https://api.mistral.ai/v1",
+    api_key=os.getenv("MISTRAL_API_KEY"),
+    temperature=0.2,
+    max_retries=0,
     timeout=30,
 )
-vision_fallback_llm = fallback
+
+ollama_llm = ChatOpenAI(
+    model="qwen2.5:7b",
+    base_url="http://localhost:11434/v1",
+    api_key="ollama",
+    temperature=0.2,
+    max_retries=0,
+    timeout=600,
+)
+
+ollama_vision = ChatOpenAI(
+    model="qwen2.5vl:3b",
+    base_url="http://localhost:11434/v1",
+    api_key="ollama",
+    temperature=0,
+    max_retries=0,
+    timeout=300,
+)
+
+
 def get_llm() -> BaseChatModel:
-    llm = primary.with_fallbacks([fallback])
-    return llm
+    return primary.with_fallbacks([mistral_fallback, ollama_llm])
 
-def get_vision_llm()->BaseChatModel:
-    return primary.with_fallbacks([vision_fallback_llm])
 
+def get_vision_llm() -> BaseChatModel:
+    return ollama_vision

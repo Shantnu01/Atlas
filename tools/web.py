@@ -26,7 +26,7 @@ load_dotenv()
 
 TIMEOUT = 20
 MAX_RESULTS = 5
-MAX_CONTENT_LENGTH = 30000
+MAX_CONTENT_LENGTH = 4000
 
 WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 WAYBACK_API = "https://archive.org/wayback/available"
@@ -47,7 +47,7 @@ def get_json(url:str,params:dict)->dict:
   )
 
 
-  requests.raise_for_status()
+  response.raise_for_status()
 
   data = response.json()
 
@@ -65,7 +65,7 @@ def _strip_html(raw: str) -> str:
 
 def extract_content(html:str)->str:
   content = trafilatura.extract(
-    html = html,
+    html,
     include_tables=True,
     include_comments=False,
     favor_recall=True
@@ -73,6 +73,7 @@ def extract_content(html:str)->str:
 
   if not content:
     content = _strip_html(html)
+  
 
   return content[:MAX_CONTENT_LENGTH]
 
@@ -205,10 +206,10 @@ def wikipedia_page(
     }
 
     if as_of_date:
-      req_date=data.fromisoformat(as_of_date)
+      req_date=date.fromisoformat(as_of_date)
 
       params["rvstart"] = (
-        f"{req_date.isofromat()}T23:59:59Z"
+        f"{req_date.isoformat()}T23:59:59Z"
       )
     data = get_json(WIKIPEDIA_API,params)
 
@@ -259,7 +260,9 @@ def archived_webpage(url: str, date: str) -> dict:
     to a date in YYYY-MM-DD format."""
 
     try:
-        from datetime import date as Date
+        import html as html_lib
+import re
+from datetime import date as Date
 
         timestamp = Date.fromisoformat(date).strftime("%Y%m%d")
 
