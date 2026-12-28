@@ -79,7 +79,7 @@ def read_excel(file_path: str) -> dict:
     try:
         path = validate_path(file_path, ".xlsx")
 
-        workbook = load_workbook(path, data_only=False)
+        workbook = load_workbook(path, data_only=True)
 
         try:
             sheets = {}
@@ -144,16 +144,18 @@ def read_csv(file_path:str)->dict:
             df.head(100).to_json(orient = "records")
          )
       }
-   except (ValueError,OSError,pd.errors.ParserErorr) as exc:
+   except (ValueError,OSError,pd.errors.ParserError) as exc:
       return tool_error("read_csv", type(exc).__name__, str(exc))
 
 @tool
 def read_text(file_path:str)->dict:
- """Read content from an attached text file."""
+ """Read content from an attached text or code file."""
  logger.info("read_text called: %s", file_path)
  try:
-    
-        path = validate_path(file_path, ".txt")
+        ext = Path(file_path).suffix.lower()
+        if ext not in {".txt", ".py", ".md", ".json", ".log"}:
+            raise ValueError(f"Expected text/code file, got {ext}.")
+        path = validate_path(file_path, ext)
 
         content = path.read_text(encoding="utf-8")
 

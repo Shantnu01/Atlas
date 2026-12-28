@@ -22,6 +22,11 @@ def download_attachment(task_id, file_name):
     if not file_name:
         return ""
 
+    base_name = Path(file_name).name
+    for candidate in (ATTACHMENTS_DIR / f"{task_id}_{base_name}", ATTACHMENTS_DIR / base_name):
+        if candidate.is_file() and candidate.stat().st_size > 0:
+            return candidate.name
+
     try:
         response = get_with_retry(
             f"{BASE_URL}/files/{task_id}"
@@ -55,8 +60,8 @@ def run_benchmark():
                     task_id,
                     item["file_name"]
                 )
-
-                question += f"\nAttachment: {path}"
+                if path:
+                    question += f"\nAttachment: {path}"
 
             response = graph.invoke({
                 "question": question
@@ -126,10 +131,15 @@ def submit_answers(username, agent_code, answers):
     return response.json()
 
 if __name__ == "__main__":
+    import sys
 
     results = load_results()
-    if not results:
+    if not results or "--fresh" in sys.argv:
         results = run_benchmark()
+
+    if "--no-submit" in sys.argv:
+        print(f"Saved {len(results)} results to results.json (skipping submit).")
+        sys.exit(0)
 
     score = submit_answers(
         username=os.getenv("HF_USERNAME"),

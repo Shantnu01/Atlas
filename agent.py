@@ -2,6 +2,18 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode
 from langchain_core.messages import ToolMessage, HumanMessage, SystemMessage
 from config import get_llm
+import re
+
+
+def _extract_text(content) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(
+            str(b.get("text", "")) for b in content
+            if isinstance(b, dict) and b.get("type") == "text"
+        )
+    return str(content) if content is not None else ""
 from prompts import SYSTEM_PROMPT
 from state import AgentState
 from tools.web import WEB_TOOLS
@@ -30,7 +42,7 @@ verification_llm = llm.with_structured_output(
 def initialize(state: AgentState) -> dict:
     """Initialize agent state from the input question."""
     question = state.get("question") or input("Enter your query: ")
-    max_attempts = state.get("max_attempts", 5)
+    max_attempts = state.get("max_attempts", 10)
     tool_names = ", ".join(t.name for t in TOOLS) if TOOLS else "None"
 
     messages = SYSTEM_PROMPT.format_messages(
@@ -104,7 +116,7 @@ def check_verification(state: AgentState) -> str:
 
 def verify_answer(state:AgentState)->dict:
     
-    draft = state["messages"][-1].content
+    draft = _extract_text(state["messages"][-1].content)
 
     evidence = [
         {
@@ -181,8 +193,10 @@ def format_answer(state: AgentState) -> dict:
         """)
     ])
 
+    text = _extract_text(response.content).strip()
+    text = re.sub(r"^\s*final\s*answer\s*:\s*", "", text, flags=re.IGNORECASE).strip()
     return {
-        "final_answer": response.content.strip()
+        "final_answer": text
     }
 
 

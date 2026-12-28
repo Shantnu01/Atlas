@@ -12,6 +12,8 @@ except ModuleNotFoundError:
   from utils.logger import logger
   from utils.errors import tool_error
   from utils.retry import get_with_retry
+import html as html_lib
+import re
 from datetime import date
 from urllib.parse import urlparse
 import requests
@@ -55,6 +57,12 @@ def get_json(url:str,params:dict)->dict:
   return data
 
 
+def _strip_html(raw: str) -> str:
+  cleaned = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw, flags=re.DOTALL | re.IGNORECASE)
+  cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+  return re.sub(r"\s+", " ", html_lib.unescape(cleaned)).strip()
+
+
 def extract_content(html:str)->str:
   content = trafilatura.extract(
     html = html,
@@ -64,8 +72,7 @@ def extract_content(html:str)->str:
   )
 
   if not content:
-    content= trafilatura.html2text(html)
-  
+    content = _strip_html(html)
 
   return content[:MAX_CONTENT_LENGTH]
 
@@ -123,7 +130,7 @@ def read_webpage(url:str)->dict:
   """Read webpage and return its main textual content."""
   try:
     parsed = urlparse(url)
-    if parsed.schema not in ("http","https") or not parsed.hostname:
+    if parsed.scheme not in ("http","https") or not parsed.hostname:
       return tool_error("read_webpage", "ToolError", "Invalid URL")
     response = get_with_retry(
       url,
@@ -135,11 +142,12 @@ def read_webpage(url:str)->dict:
 
     content =extract_content(response.text)
 
-    if not content:
+    if content:
       return{
         "url":response.url,
         "content":content
       }
+    return tool_error("read_webpage", "EmptyContent", "No readable content extracted.")
   except requests.RequestException:
     return tool_error("read_webpage", "ToolError", "Unable to retrive webpage.")
 
@@ -163,7 +171,7 @@ def wikipedia_search(query:str)->dict:
                 {
                     "title": item["title"],
                     "page_id": item["pageid"],
-                    "snippet": trafilatura.html2txt(item["snippet"]),
+                    "snippet": _strip_html(item["snippet"]),
                     "url": (
                         "https://en.wikipedia.org/?curid="
                         f"{item['pageid']}"

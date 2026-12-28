@@ -14,7 +14,6 @@ import mimetypes
 from pathlib import Path
 from langchain_core.tools import tool
 from tools.documents import validate_path
-from .documents import validate_path
 from langchain_core.messages import HumanMessage
 from config import get_vision_llm, get_llm
 from faster_whisper import WhisperModel
@@ -94,6 +93,27 @@ def transcribe_audio(file_path:str)->dict:
 
       path = validate_path(file_path,ext)
 
+      import os
+      google_key = os.getenv("GOOGLE_API_KEY")
+      if google_key:
+         try:
+            from google import genai
+            from google.genai import types
+            mime = mimetypes.guess_type(path.name)[0] or "audio/mpeg"
+            gclient = genai.Client(api_key=google_key)
+            resp = gclient.models.generate_content(
+               model=os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
+               contents=[
+                  types.Part.from_bytes(data=path.read_bytes(), mime_type=mime),
+                  "Transcribe this audio recording accurately word for word. Return only the transcript.",
+               ],
+            )
+            text = (getattr(resp, "text", None) or "").strip()
+            if text:
+               return {"filename": path.name, "transcript": text}
+         except Exception as g_exc:
+            logger.warning("Gemini audio failed (%s): %s", type(g_exc).__name__, g_exc)
+
       model = get_whisper()
 
       segments,info=model.transcribe(
@@ -107,7 +127,7 @@ def transcribe_audio(file_path:str)->dict:
          "language":info.language,
          "duration":info.duration,
          "transcript":" ".join(
-            segment.text_strip() for segment in segments
+            segment.text.strip() for segment in segments
          )
       }
    except Exception as exc:
@@ -116,16 +136,16 @@ def transcribe_audio(file_path:str)->dict:
       
       
 @tool
-def youtube_transcript(vedio_id:str)->dict:
+def youtube_transcript(video_id:str)->dict:
   """Retrieve English subtitles using an 11-character YouTube video ID."""
 
   try:
      transcript = youtube_client.fetch(
-        vedio_id,
+        video_id,
         languages=["en"]
      )
      return {
-        "vedio_id":vedio_id,
+        "video_id":video_id,
         "transcript":" ".join(
            segment.text for segment in transcript),
         "segments":transcript.to_raw_data()
@@ -177,7 +197,7 @@ def analyze_video(file_path:str,question:str)->dict:
          if not success:
             continue
 
-         success , buffer = cv2.imdecode(".jpg",frame)
+         success , buffer = cv2.imencode(".jpg",frame)
 
          if not success:
             continue
@@ -218,12 +238,12 @@ def analyze_video(file_path:str,question:str)->dict:
               },
               *batch
           ])
-          response = get_vision_llm.invoke([message])
+          response = get_vision_llm().invoke([message])
 
           observations.append(response.content)
 
 
-      response = get_llm.invoke(
+      response = get_llm().invoke(
           f"""
           Question: {question}
 
