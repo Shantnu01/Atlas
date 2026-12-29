@@ -1,8 +1,24 @@
+# Secrets & environment
 .env
-.venv/
+.env.*
+!.env.example
+
+# Python & virtual environments
 venv/
+.venv/
 __pycache__/
+*.py[cod]
+*.egg-info/
 .pytest_cache/
-attachments/
+
+# Logs & runtime outputs
+*.log
 results.json
-*.pyc
+results.json.bak
+*.bak
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
