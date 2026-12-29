@@ -8,6 +8,7 @@ class AgentState(TypedDict):
   messages:Annotated[list,add_messages]
 
   answer:NotRequired[str]
+  final_answer:NotRequired[str]
   attempts:NotRequired[int]
   max_attempts:int
   draft_answer: str

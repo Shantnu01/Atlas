@@ -1,23 +1,36 @@
 import os
 from dotenv import load_dotenv
-from langchain_groq import ChatGroq
+from google import genai
 from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 from langchain_openai import ChatOpenAI
 
 load_dotenv()
 
-primary = ChatGroq(
-    model="qwen/qwen3.8-27b",
-    temperature=0.2,
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+
+gemini_client = genai.Client(api_key=GOOGLE_API_KEY) if GOOGLE_API_KEY else None
+
+primary = ChatGoogleGenerativeAI(
+    model=GEMINI_MODEL,
+    temperature=0,
     max_retries=0,
     timeout=30,
 )
 
-mistral_fallback = ChatOpenAI(
-    model="mistral-small-latest",
-    base_url="https://api.mistral.ai/v1",
-    api_key=os.getenv("MISTRAL_API_KEY"),
-    temperature=0.2,
+gemini_vision = ChatGoogleGenerativeAI(
+    model=GEMINI_MODEL,
+    temperature=0,
+    max_retries=0,
+    timeout=30,
+)
+
+mistral_fallback = ChatGroq(
+    model="qwen/qwen3.8-27b",
+    temperature=0,
+    max_tokens=1024,
     max_retries=0,
     timeout=30,
 )
@@ -26,7 +39,8 @@ ollama_llm = ChatOpenAI(
     model="qwen2.5:7b",
     base_url="http://localhost:11434/v1",
     api_key="ollama",
-    temperature=0.2,
+    temperature=0,
+    max_tokens=1024,
     max_retries=0,
     timeout=600,
 )
@@ -46,4 +60,4 @@ def get_llm() -> BaseChatModel:
 
 
 def get_vision_llm() -> BaseChatModel:
-    return ollama_vision
+    return gemini_vision.with_fallbacks([primary])
