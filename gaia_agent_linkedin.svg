@@ -1,0 +1,402 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940">
+  <defs>
+    <!-- Typography & subtle background pattern -->
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#E2E8F0"/>
+    </pattern>
+
+    <!-- Soft editorial shadows -->
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <filter id="softShadow" x="-3%" y="-4%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+
+    <!-- Crisp arrowheads -->
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, "Liberation Mono", Menlo, monospace; }
+    .title { font-size: 30px; font-weight: 800; fill: #0F172A; letter-spacing: -0.6px; }
+    .subtitle { font-size: 14.5px; font-weight: 500; fill: #64748B; }
+    .sectionLabel { font-size: 11.5px; font-weight: 700; letter-spacing: 1.1px; fill: #475569; }
+    .fileTag { font-size: 11px; font-weight: 600; fill: #64748B; }
+    .nodeTitle { font-size: 15px; font-weight: 700; fill: #0F172A; }
+    .nodeSub { font-size: 11.5px; font-weight: 500; fill: #64748B; }
+    .edgeLabel { font-size: 11px; font-weight: 600; }
+    .toolHead { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+    .toolCount { font-size: 11px; font-weight: 700; }
+    .toolItem { font-size: 12.2px; font-weight: 500; fill: #334155; }
+    .legendText { font-size: 11.5px; font-weight: 500; fill: #475569; }
+  </style>
+
+  <!-- Canvas Background -->
+  <rect width="1600" height="940" fill="#F8FAFC"/>
+  <rect width="1600" height="940" fill="url(#dotGrid)" opacity="0.65"/>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+       ═══════════════════════════════════════════ -->
+  <text x="56" y="64" class="font title">GAIA Research Agent Architecture</text>
+  <text x="56" y="90" class="font subtitle">LangGraph reasoning &amp; self-verification loop  ·  20 specialized tools  ·  Multi-provider LLM failover</text>
+
+  <!-- Compact HF Scoring API badge (intentionally small, not the focus) -->
+  <g transform="translate(1152, 40)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="392" height="50" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="12" y="13" width="24" height="24" rx="6" fill="#E0F2FE"/>
+    <circle cx="24" cy="25" r="5" fill="#0284C7"/>
+    <text x="48" y="23" class="font" font-size="12" font-weight="700" fill="#0F172A">HF Scoring API</text>
+    <text x="48" y="38" class="mono" font-size="10.5" fill="#64748B">/questions · /files · /submit</text>
+    <rect x="314" y="14" width="66" height="22" rx="11" fill="#F1F5F9"/>
+    <text x="347" y="29" text-anchor="middle" class="font" font-size="10" font-weight="700" fill="#475569">I/O only</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════
+       HERO BAND 1: LANGGRAPH INTERNAL WORKFLOW
+       ═══════════════════════════════════════════ -->
+  <g filter="url(#cardShadow)">
+    <rect x="56" y="116" width="1488" height="476" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+  <!-- Subtle header bar -->
+  <path d="M 56 134 Q 56 116 74 116 L 1526 116 Q 1544 116 1544 134 L 1544 162 L 56 162 Z" fill="#F5F3FF"/>
+  <line x1="56" y1="162" x2="1544" y2="162" stroke="#E9D5FF" stroke-width="1"/>
+  <circle cx="80" cy="139" r="5" fill="#7C3AED"/>
+  <text x="95" y="143" class="font sectionLabel" fill="#5B21B6">LANGGRAPH INTERNAL WORKFLOW</text>
+  <rect x="330" y="128" width="76" height="22" rx="6" fill="#EDE9FE"/>
+  <text x="368" y="143" text-anchor="middle" class="mono fileTag" fill="#6D28D9">agent.py</text>
+
+  <!-- Compact LLM Failover Strip inside Agent Header (right side) -->
+  <g transform="translate(806, 124)">
+    <text x="0" y="19" class="font" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="0.6px">LLM STACK:</text>
+    <!-- Primary -->
+    <rect x="78" y="4" width="174" height="24" rx="12" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="165" y="20" text-anchor="middle" class="font" font-size="11" font-weight="700" fill="#1E3A8A">Gemini 3.1 Flash Lite</text>
+    <!-- arrow -->
+    <line x1="256" y1="16" x2="294" y2="16" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrowSlate)"/>
+    <text x="275" y="10" text-anchor="middle" class="font" font-size="8.5" font-weight="600" fill="#64748B">429</text>
+    <!-- Fallback 1 -->
+    <rect x="298" y="4" width="160" height="24" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="378" y="20" text-anchor="middle" class="font" font-size="11" font-weight="600" fill="#334155">Groq Qwen 3.8 27B</text>
+    <!-- arrow -->
+    <line x1="462" y1="16" x2="500" y2="16" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrowSlate)"/>
+    <text x="481" y="10" text-anchor="middle" class="font" font-size="8.5" font-weight="600" fill="#64748B">413/429</text>
+    <!-- Fallback 2 -->
+    <rect x="504" y="4" width="154" height="24" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="581" y="20" text-anchor="middle" class="font" font-size="11" font-weight="600" fill="#334155">Ollama Qwen 2.5 7B</text>
+    <rect x="664" y="4" width="58" height="24" rx="6" fill="#F1F5F9"/>
+    <text x="693" y="20" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">config.py</text>
+  </g>
+
+  <!-- ── CONNECTORS (drawn behind nodes) ── -->
+
+  <!-- HF tiny entry note into START -->
+  <path d="M 134 260 L 134 316" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 4" fill="none" marker-end="url(#arrowSlate)"/>
+  <rect x="88" y="268" width="92" height="20" rx="10" fill="#F1F5F9"/>
+  <text x="134" y="282" text-anchor="middle" class="font edgeLabel" fill="#475569">question + file</text>
+
+  <!-- START -> Initialize -->
+  <line x1="184" y1="350" x2="230" y2="350" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Initialize -> Reason -->
+  <line x1="386" y1="350" x2="444" y2="350" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Reason <-> ToolNode (vertical loop above Reason) -->
+  <path d="M 522 300 L 522 252" stroke="#7C3AED" stroke-width="2.2" fill="none" marker-end="url(#arrowViolet)"/>
+  <rect x="462" y="265" width="76" height="20" rx="10" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="500" y="279" text-anchor="middle" class="font edgeLabel" fill="#6D28D9">needs tool</text>
+
+  <path d="M 604 250 L 604 298" stroke="#7C3AED" stroke-width="2.2" fill="none" marker-end="url(#arrowViolet)"/>
+  <rect x="572" y="261" width="88" height="20" rx="10" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="616" y="275" text-anchor="middle" class="font edgeLabel" fill="#6D28D9">observations</text>
+
+  <!-- ToolNode -> Tool Ecosystem (clean vertical drop behind divider) -->
+  <path d="M 684 222 L 732 222 Q 748 222 748 238 L 748 592" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+
+  <!-- Reason -> Verify Answer (main happy path) -->
+  <line x1="680" y1="350" x2="808" y2="350" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <rect x="703" y="330" width="84" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="745" y="344" text-anchor="middle" class="font edgeLabel" fill="#1D4ED8">draft ready</text>
+
+  <!-- Verify Answer -> Format Answer (PASS) -->
+  <line x1="1008" y1="350" x2="1126" y2="350" stroke="#059669" stroke-width="2.8" marker-end="url(#arrowGreen)"/>
+  <rect x="1040" y="328" width="56" height="22" rx="11" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+  <text x="1068" y="343" text-anchor="middle" class="font edgeLabel" fill="#047857">✓ pass</text>
+
+  <!-- Format Answer -> END -->
+  <line x1="1308" y1="350" x2="1372" y2="350" stroke="#059669" stroke-width="2.8" marker-end="url(#arrowGreen)"/>
+
+  <!-- Verify Answer -> Add Feedback (FAIL, retry left) -->
+  <path d="M 908 408 L 908 456 Q 908 472 892 472 L 732 472" stroke="#D97706" stroke-width="2.2" fill="none" marker-end="url(#arrowAmber)"/>
+  <rect x="762" y="459" width="114" height="22" rx="11" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="819" y="474" text-anchor="middle" class="font edgeLabel" fill="#B45309">fail · retry left</text>
+
+  <!-- Add Feedback -> Reason (loop back) -->
+  <path d="M 556 472 Q 524 472 524 440 L 524 402" stroke="#D97706" stroke-width="2.2" fill="none" marker-end="url(#arrowAmber)"/>
+  <rect x="466" y="424" width="76" height="20" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="504" y="438" text-anchor="middle" class="font edgeLabel" fill="#B45309">refine</text>
+
+  <!-- Reason -> Fallback Answer (max attempts) -->
+  <path d="M 468 400 L 468 532 Q 468 548 484 548 L 1126 548" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowRed)"/>
+  <rect x="652" y="537" width="102" height="22" rx="11" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="703" y="552" text-anchor="middle" class="font edgeLabel" fill="#B91C1C">max attempts</text>
+
+  <!-- Verify Answer -> Fallback Answer (max retries) -->
+  <path d="M 964 398 L 964 510 Q 964 524 980 524 L 1126 524" stroke="#DC2626" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+  <rect x="984" y="512" width="110" height="22" rx="11" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="1039" y="527" text-anchor="middle" class="font edgeLabel" fill="#B91C1C">fail · max retries</text>
+
+  <!-- Fallback Answer -> END -->
+  <path d="M 1308 536 L 1398 536 Q 1418 536 1418 516 L 1418 380" stroke="#DC2626" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+
+  <!-- ── NODES ── -->
+
+  <!-- START Pill -->
+  <g transform="translate(86, 322)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="96" height="56" rx="28" fill="#0F172A"/>
+    <text x="48" y="33" text-anchor="middle" class="font" font-size="13.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.8px">START</text>
+  </g>
+
+  <!-- Initialize State -->
+  <g transform="translate(232, 304)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="152" height="92" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="76" y="40" text-anchor="middle" class="font nodeTitle">Initialize</text>
+    <text x="76" y="59" text-anchor="middle" class="font nodeSub">System prompt,</text>
+    <text x="76" y="75" text-anchor="middle" class="font nodeSub">tools &amp; state</text>
+  </g>
+
+  <!-- ToolNode (above Reason) -->
+  <g transform="translate(446, 186)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="236" height="64" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+    <rect x="14" y="16" width="32" height="32" rx="8" fill="#EDE9FE"/>
+    <!-- wrench/gear dot icon -->
+    <circle cx="30" cy="32" r="7" fill="none" stroke="#6D28D9" stroke-width="2"/>
+    <circle cx="30" cy="32" r="2.2" fill="#6D28D9"/>
+    <text x="58" y="30" class="font nodeTitle" fill="#4C1D95">ToolNode · 20 Tools</text>
+    <text x="58" y="48" class="font nodeSub">Executes selected tool(s)</text>
+  </g>
+
+  <!-- Reason (HERO node) -->
+  <g transform="translate(446, 302)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="232" height="96" rx="14" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2.6"/>
+    <rect x="150" y="10" width="70" height="19" rx="9.5" fill="#DDD6FE"/>
+    <text x="185" y="23" text-anchor="middle" class="font" font-size="9.5" font-weight="700" fill="#5B21B6">CORE LOOP</text>
+    <text x="116" y="47" text-anchor="middle" class="font" font-size="18" font-weight="800" fill="#2E1065">Reason</text>
+    <text x="116" y="67" text-anchor="middle" class="font nodeSub" fill="#5B21B6">LLM + Tool Calling</text>
+    <text x="116" y="83" text-anchor="middle" class="font" font-size="10.5" font-weight="600" fill="#7C3AED">Trimmed context · max 5 attempts</text>
+  </g>
+
+  <!-- Verify Answer (PROMINENT CHECK node) -->
+  <g transform="translate(810, 290)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="196" height="118" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="2.6"/>
+    <rect x="44" y="10" width="108" height="20" rx="10" fill="#FEF3C7"/>
+    <text x="98" y="24" text-anchor="middle" class="font" font-size="10" font-weight="800" fill="#B45309">QUALITY GATE</text>
+    <text x="98" y="54" text-anchor="middle" class="font" font-size="16.5" font-weight="800" fill="#78350F">Verify Answer</text>
+    <text x="98" y="75" text-anchor="middle" class="font nodeSub" fill="#92400E">Checks facts, math</text>
+    <text x="98" y="91" text-anchor="middle" class="font nodeSub" fill="#92400E">&amp; tool evidence</text>
+    <text x="98" y="108" text-anchor="middle" class="font" font-size="10" font-weight="700" fill="#B45309">Structured output · max 2 retries</text>
+  </g>
+
+  <!-- Add Feedback (Retry loop node) -->
+  <g transform="translate(558, 438)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="172" height="66" rx="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.8"/>
+    <text x="86" y="29" text-anchor="middle" class="font nodeTitle" font-size="13.5" fill="#92400E">Add Feedback</text>
+    <text x="86" y="48" text-anchor="middle" class="font nodeSub">Re-gather evidence</text>
+  </g>
+
+  <!-- Format Answer (Success node) -->
+  <g transform="translate(1128, 304)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="178" height="92" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+    <text x="89" y="38" text-anchor="middle" class="font nodeTitle" fill="#064E3B">Format Answer</text>
+    <text x="89" y="58" text-anchor="middle" class="font nodeSub" fill="#047857">Exact precision, case</text>
+    <text x="89" y="74" text-anchor="middle" class="font nodeSub" fill="#047857">&amp; separator rules</text>
+  </g>
+
+  <!-- Fallback Answer (Max retries/attempts) -->
+  <g transform="translate(1128, 502)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="178" height="64" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+    <text x="89" y="29" text-anchor="middle" class="font nodeTitle" font-size="14" fill="#7F1D1D">Fallback Answer</text>
+    <text x="89" y="47" text-anchor="middle" class="font nodeSub" fill="#B91C1C">Best draft available</text>
+  </g>
+
+  <!-- END Pill -->
+  <g transform="translate(1374, 322)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="96" height="56" rx="28" fill="#059669"/>
+    <text x="48" y="33" text-anchor="middle" class="font" font-size="13.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.8px">END</text>
+  </g>
+  <text x="1422" y="308" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#64748B">final_answer → HF</text>
+
+
+  <!-- ═══════════════════════════════════════════
+       CONNECTOR FROM LANGGRAPH TOOLNODE → 4 TOOL CARDS
+       ═══════════════════════════════════════════ -->
+  <path d="M 748 592 L 748 618" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
+  <path d="M 232 618 L 1368 618" stroke="#CBD5E1" stroke-width="1.8" fill="none"/>
+  <line x1="232" y1="618" x2="232" y2="652" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+  <line x1="610" y1="618" x2="610" y2="652" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+  <line x1="990" y1="618" x2="990" y2="652" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+  <line x1="1368" y1="618" x2="1368" y2="652" stroke="#EA580C" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+  <!-- Label pill on bracket -->
+  <rect x="678" y="605" width="140" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="748" y="621" text-anchor="middle" class="font" font-size="11" font-weight="700" fill="#334155">TOOL ECOSYSTEM · 20</text>
+
+  <!-- ═══════════════════════════════════════════
+       HERO BAND 2: 20 TOOLS (4 CRISP CARDS)
+       ═══════════════════════════════════════════ -->
+
+  <!-- Card 1: Web Research (6) -->
+  <g transform="translate(56, 656)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="352" height="202" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <path d="M 0 14 Q 0 0 14 0 L 338 0 Q 352 0 352 14 L 352 6 L 0 6 Z" fill="#0284C7"/>
+    <rect x="20" y="24" width="34" height="34" rx="9" fill="#E0F2FE"/>
+    <!-- Globe icon -->
+    <circle cx="37" cy="41" r="9" fill="none" stroke="#0284C7" stroke-width="1.8"/>
+    <ellipse cx="37" cy="41" rx="4.2" ry="9" fill="none" stroke="#0284C7" stroke-width="1.5"/>
+    <line x1="28" y1="41" x2="46" y2="41" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="66" y="40" class="font toolHead">Web Research</text>
+    <text x="66" y="56" class="font toolCount" fill="#0284C7">6 TOOLS</text>
+    <line x1="20" y1="74" x2="332" y2="74" stroke="#F1F5F9" stroke-width="1.5"/>
+
+    <rect x="20" y="88" width="148" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="94" y="106" text-anchor="middle" class="mono toolItem">web_search</text>
+    <rect x="180" y="88" width="152" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="256" y="106" text-anchor="middle" class="mono toolItem">fallback_search</text>
+
+    <rect x="20" y="124" width="148" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="94" y="142" text-anchor="middle" class="mono toolItem">read_webpage</text>
+    <rect x="180" y="124" width="152" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="256" y="142" text-anchor="middle" class="mono toolItem">archived_webpage</text>
+
+    <rect x="20" y="160" width="148" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="94" y="178" text-anchor="middle" class="mono toolItem">wikipedia_search</text>
+    <rect x="180" y="160" width="152" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="256" y="178" text-anchor="middle" class="mono toolItem">wikipedia_page</text>
+  </g>
+
+  <!-- Card 2: Documents (7) -->
+  <g transform="translate(434, 656)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="352" height="202" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <path d="M 0 14 Q 0 0 14 0 L 338 0 Q 352 0 352 14 L 352 6 L 0 6 Z" fill="#059669"/>
+    <rect x="20" y="24" width="34" height="34" rx="9" fill="#D1FAE5"/>
+    <!-- Document icon -->
+    <rect x="30" y="32" width="14" height="18" rx="2" fill="none" stroke="#059669" stroke-width="1.8"/>
+    <line x1="33" y1="38" x2="41" y2="38" stroke="#059669" stroke-width="1.5"/>
+    <line x1="33" y1="43" x2="41" y2="43" stroke="#059669" stroke-width="1.5"/>
+    <text x="66" y="40" class="font toolHead">Documents &amp; Files</text>
+    <text x="66" y="56" class="font toolCount" fill="#059669">7 TOOLS</text>
+    <line x1="20" y1="74" x2="332" y2="74" stroke="#F1F5F9" stroke-width="1.5"/>
+
+    <rect x="20" y="88" width="98" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="69" y="106" text-anchor="middle" class="mono toolItem">read_pdf</text>
+    <rect x="126" y="88" width="100" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="176" y="106" text-anchor="middle" class="mono toolItem">read_docx</text>
+    <rect x="234" y="88" width="98" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="283" y="106" text-anchor="middle" class="mono toolItem">read_pptx</text>
+
+    <rect x="20" y="124" width="98" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="69" y="142" text-anchor="middle" class="mono toolItem">read_excel</text>
+    <rect x="126" y="124" width="100" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="176" y="142" text-anchor="middle" class="mono toolItem">read_csv</text>
+    <rect x="234" y="124" width="98" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="283" y="142" text-anchor="middle" class="mono toolItem">read_text</text>
+
+    <rect x="20" y="160" width="312" height="28" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="176" y="178" text-anchor="middle" class="mono toolItem" fill="#065F46">extract_zip  (safe sandboxed unzip)</text>
+  </g>
+
+  <!-- Card 3: Media & Vision (6) -->
+  <g transform="translate(814, 656)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="352" height="202" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <path d="M 0 14 Q 0 0 14 0 L 338 0 Q 352 0 352 14 L 352 6 L 0 6 Z" fill="#7C3AED"/>
+    <rect x="20" y="24" width="34" height="34" rx="9" fill="#EDE9FE"/>
+    <!-- Play icon -->
+    <polygon points="33,33 44,41 33,49" fill="#7C3AED"/>
+    <text x="66" y="40" class="font toolHead">Media &amp; Multimodal</text>
+    <text x="66" y="56" class="font toolCount" fill="#7C3AED">6 TOOLS</text>
+    <line x1="20" y1="74" x2="332" y2="74" stroke="#F1F5F9" stroke-width="1.5"/>
+
+    <rect x="20" y="88" width="148" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="94" y="106" text-anchor="middle" class="mono toolItem">analyze_image</text>
+    <rect x="180" y="88" width="152" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="256" y="106" text-anchor="middle" class="mono toolItem">analyze_video</text>
+
+    <rect x="20" y="124" width="148" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="94" y="142" text-anchor="middle" class="mono toolItem">youtube_transcript</text>
+    <rect x="180" y="124" width="152" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="256" y="142" text-anchor="middle" class="mono toolItem">analyze_youtube</text>
+
+    <rect x="20" y="160" width="148" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="94" y="178" text-anchor="middle" class="mono toolItem">transcribe_audio</text>
+    <rect x="180" y="160" width="152" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="256" y="178" text-anchor="middle" class="mono toolItem">chess_best_move</text>
+  </g>
+
+  <!-- Card 4: Sandboxed Compute (1) -->
+  <g transform="translate(1192, 656)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="352" height="202" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <path d="M 0 14 Q 0 0 14 0 L 338 0 Q 352 0 352 14 L 352 6 L 0 6 Z" fill="#EA580C"/>
+    <rect x="20" y="24" width="34" height="34" rx="9" fill="#FFEDD5"/>
+    <!-- Terminal icon -->
+    <polyline points="30,36 35,41 30,46" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="37" y1="46" x2="44" y2="46" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+    <text x="66" y="40" class="font toolHead">Sandboxed Compute</text>
+    <text x="66" y="56" class="font toolCount" fill="#EA580C">1 TOOL · DOCKER</text>
+    <line x1="20" y1="74" x2="332" y2="74" stroke="#F1F5F9" stroke-width="1.5"/>
+
+    <rect x="20" y="88" width="312" height="38" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.4"/>
+    <text x="176" y="112" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#9A3412">execute_python</text>
+
+    <text x="24" y="149" class="font" font-size="11.5" font-weight="600" fill="#475569">Security constraints:</text>
+    <rect x="20" y="160" width="96" height="26" rx="13" fill="#F1F5F9"/>
+    <text x="68" y="177" text-anchor="middle" class="font" font-size="10.5" font-weight="600" fill="#475569">no network</text>
+    <rect x="124" y="160" width="92" height="26" rx="13" fill="#F1F5F9"/>
+    <text x="170" y="177" text-anchor="middle" class="font" font-size="10.5" font-weight="600" fill="#475569">read-only</text>
+    <rect x="224" y="160" width="108" height="26" rx="13" fill="#F1F5F9"/>
+    <text x="278" y="177" text-anchor="middle" class="font" font-size="10.5" font-weight="600" fill="#475569">256MB · 15s</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════
+       CLEAN LEGEND FOOTER
+       ═══════════════════════════════════════════ -->
+  <g transform="translate(56, 892)">
+    <line x1="0" y1="8" x2="26" y2="8" stroke="#2563EB" stroke-width="2.5"/>
+    <text x="34" y="12" class="font legendText">Reasoning flow</text>
+
+    <line x1="150" y1="8" x2="176" y2="8" stroke="#059669" stroke-width="2.5"/>
+    <text x="184" y="12" class="font legendText">Verified pass</text>
+
+    <line x1="292" y1="8" x2="318" y2="8" stroke="#7C3AED" stroke-width="2.2"/>
+    <text x="326" y="12" class="font legendText">Tool loop</text>
+
+    <line x1="416" y1="8" x2="442" y2="8" stroke="#D97706" stroke-width="2.2"/>
+    <text x="450" y="12" class="font legendText">Self-correction retry</text>
+
+    <line x1="600" y1="8" x2="626" y2="8" stroke="#DC2626" stroke-width="2"/>
+    <text x="634" y="12" class="font legendText">Fallback exit</text>
+
+    <line x1="742" y1="8" x2="768" y2="8" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="776" y="12" class="font legendText">Failover / dispatch</text>
+
+    <text x="1488" y="12" text-anchor="end" class="font" font-size="11.5" font-weight="600" fill="#94A3B8">GAIA Benchmark · LangGraph Agent</text>
+  </g>
+</svg>
