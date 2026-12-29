@@ -23,6 +23,15 @@ def download_attachment(task_id, file_name):
     if not file_name:
         return ""
 
+    base_name = Path(file_name).name
+    for candidate in (
+        ATTACHMENTS_DIR / f"{task_id}_{base_name}",
+        ATTACHMENTS_DIR / base_name,
+        ATTACHMENTS_DIR / f"{task_id}{Path(file_name).suffix}",
+    ):
+        if candidate.is_file() and candidate.stat().st_size > 0:
+            return candidate.name
+
     try:
         response = get_with_retry(
             f"{BASE_URL}/files/{task_id}"

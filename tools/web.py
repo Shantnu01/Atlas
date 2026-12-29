@@ -26,7 +26,7 @@ load_dotenv()
 
 TIMEOUT = 20
 MAX_RESULTS = 5
-MAX_CONTENT_LENGTH = 4000
+MAX_CONTENT_LENGTH = 30000
 
 WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 WAYBACK_API = "https://archive.org/wayback/available"
@@ -260,9 +260,7 @@ def archived_webpage(url: str, date: str) -> dict:
     to a date in YYYY-MM-DD format."""
 
     try:
-        import html as html_lib
-import re
-from datetime import date as Date
+        from datetime import date as Date
 
         timestamp = Date.fromisoformat(date).strftime("%Y%m%d")
 

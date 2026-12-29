@@ -1,31 +1,43 @@
-import sys
-from pathlib import Path
-try:
-  from utils.logger import logger
-  from utils.errors import tool_error
-  from utils.retry import get_with_retry
-except ModuleNotFoundError:
-  sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-  from utils.logger import logger
-  from utils.errors import tool_error
-  from utils.retry import get_with_retry
 import base64
 import mimetypes
-from pathlib import Path
-from langchain_core.tools import tool
-from tools.documents import validate_path
-from .documents import validate_path
-from langchain_core.messages import HumanMessage
-from config import get_vision_llm, get_llm
-from faster_whisper import WhisperModel
+import sys
 from functools import lru_cache
-from youtube_transcript_api import YouTubeTranscriptApi
+from pathlib import Path
+
 import cv2
-import base64
-import requests
+from faster_whisper import WhisperModel
+from google.genai import types
+from langchain_core.messages import HumanMessage
+from langchain_core.tools import tool
+from youtube_transcript_api import YouTubeTranscriptApi
+
+try:
+    from utils.errors import tool_error
+    from utils.logger import logger
+    from utils.retry import get_with_retry
+except ModuleNotFoundError:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from utils.errors import tool_error
+    from utils.logger import logger
+    from utils.retry import get_with_retry
+
+from config import GEMINI_MODEL, gemini_client, get_llm, get_vision_llm
+from .documents import validate_path
 
 
 youtube_client = YouTubeTranscriptApi()
+
+
+def _extract_text(content) -> str:
+    if isinstance(content, str):
+        return content.strip()
+    if isinstance(content, list):
+        return "\n".join(
+            str(block.get("text", ""))
+            for block in content
+            if isinstance(block, dict) and block.get("type") == "text"
+        ).strip()
+    return str(content).strip() if content is not None else ""
 
 @tool
 def analyze_image(file_path:str,question:str)->dict:
@@ -61,8 +73,8 @@ def analyze_image(file_path:str,question:str)->dict:
       response = get_vision_llm().invoke([message])
 
       return {
-         "filename":path.name,
-         "answer":response.content
+         "filename": path.name,
+         "answer": _extract_text(response.content)
       }
    except Exception as exc:
       return tool_error("analyze_image", type(exc).__name__, str(exc))
@@ -92,7 +104,23 @@ def transcribe_audio(file_path:str)->dict:
       if ext not in AUDIO_EXTENSIONS:
          raise ValueError("Unsupported audio format.")
 
-      path = validate_path(file_path,ext)
+      path = validate_path(file_path, ext)
+
+      if gemini_client is not None:
+         try:
+            mime = mimetypes.guess_type(path.name)[0] or "audio/mpeg"
+            resp = gemini_client.models.generate_content(
+               model=GEMINI_MODEL,
+               contents=[
+                  types.Part.from_bytes(data=path.read_bytes(), mime_type=mime),
+                  "Transcribe this audio recording accurately word for word. Return only the transcript.",
+               ],
+            )
+            text = (getattr(resp, "text", None) or "").strip()
+            if text:
+               return {"filename": path.name, "transcript": text}
+         except Exception as g_exc:
+            logger.warning("Gemini audio failed (%s): %s", type(g_exc).__name__, g_exc)
 
       model = get_whisper()
 
@@ -136,115 +164,95 @@ def youtube_transcript(vedio_id:str)->dict:
     return tool_error("youtube_transcript", type(exc).__name__, str(exc))
 
 
-VIDEO_EXTENSIONS = {".mp4",".avi",".mov",".mkv"}
+VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv"}
+
+
 @tool
-def analyze_video(file_path:str,question:str)->dict:
-   """Analyze an attached video file and answer a question about it."""
-   cap=None
+def analyze_video(file_path: str, question: str) -> dict:
+    """Analyze an attached video file and answer a question about it."""
+    cap = None
 
-   try:
-      ext=Path(file_path).suffix.lower()
+    try:
+        ext = Path(file_path).suffix.lower()
+        if ext not in VIDEO_EXTENSIONS:
+            raise ValueError("Unsupported video format")
 
-      if ext not in VIDEO_EXTENSIONS:
-         raise ValueError("Unsupported video format")
+        path = validate_path(file_path, ext)
+        cap = cv2.VideoCapture(str(path))
+        if not cap.isOpened():
+            raise ValueError("Unable to open video")
 
-      path = validate_path(file_path,ext)
+        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        if total_frames <= 0:
+            raise ValueError("Invalid video frame count")
 
-      cap = cv2.VideoCapture(str(path))
+        fps = cap.get(cv2.CAP_PROP_FPS)
+        if fps <= 0:
+            raise ValueError("Invalid video FPS")
 
-      if not cap.isOpened():
-         raise ValueError("Unable to open video")
-      total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        interval = max(1, round(fps * 5))
+        frames = []
 
-      if total_frames <= 0:
-         raise ValueError("Invalid video frame count")
+        for position in range(0, total_frames, interval):
+            cap.set(cv2.CAP_PROP_POS_FRAMES, position)
+            success, frame = cap.read()
+            if not success:
+                continue
 
-      fps = cap.get(cv2.CAP_PROP_FPS)
+            success, buffer = cv2.imencode(".jpg", frame)
+            if not success:
+                continue
 
-      if fps <= 0:
-          raise ValueError("Invalid video FPS")
+            encoded = base64.b64encode(buffer).decode("utf-8")
+            frames.extend([
+                {
+                    "type": "text",
+                    "text": f"Timestamp: {position / fps:.2f} seconds",
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {"url": f"data:image/jpeg;base64,{encoded}"},
+                },
+            ])
 
-      interval = max(1, round(fps * 5))
-      
-      frames = []
+        if not frames:
+            raise ValueError("No readable frames found")
 
-      for position in range(0,total_frames,interval):
-         
-         cap.set(cv2.CAP_PROP_POS_FRAMES,position)
+        observations = []
+        batch_size = 3
 
-         success,frame = cap.read()
+        for i in range(0, len(frames), batch_size * 2):
+            batch = frames[i:i + batch_size * 2]
+            message = HumanMessage(content=[
+                {
+                    "type": "text",
+                    "text": (
+                        f"Question: {question}\n"
+                        "Extract relevant visual observations "
+                        "with timestamps. Do not invent missing details."
+                    ),
+                },
+                *batch,
+            ])
+            response = get_vision_llm().invoke([message])
+            observations.append(_extract_text(response.content))
 
-         if not success:
-            continue
+        response = get_llm().invoke(
+            f"Question: {question}\n\n"
+            f"Video observations:\n{observations}\n\n"
+            "Answer the question using the observations. "
+            "If the evidence is insufficient, state that clearly."
+        )
 
-         success , buffer = cv2.imencode(".jpg",frame)
-
-         if not success:
-            continue
-         
-         encoded = base64.b64encode(buffer).decode("utf-8")
-
-         frames.extend([
-        {
-            "type": "text",
-            "text": f"Timestamp: {position / fps:.2f} seconds"
-        },
-        {
-            "type": "image_url",
-            "image_url": {
-                "url": f"data:image/jpeg;base64,{encoded}"
-            }
+        return {
+            "filename": path.name,
+            "frames_analyzed": len(frames) // 2,
+            "batches_processed": len(observations),
+            "answer": _extract_text(response.content),
         }
-    ])
-         
-      if not frames:
-         raise ValueError("No readable frames found")
-      
-      observations = []
-      batch_size = 3
-
-      for i in range(0, len(frames), batch_size * 2):
-
-          batch = frames[i:i + batch_size * 2]
-
-          message = HumanMessage(content=[
-              {
-                  "type": "text",
-                  "text": (
-                      f"Question: {question}\n"
-                      "Extract relevant visual observations "
-                      "with timestamps. Do not invent missing details."
-                  )
-              },
-              *batch
-          ])
-          response = get_vision_llm().invoke([message])
-
-          observations.append(response.content)
-
-
-      response = get_llm().invoke(
-          f"""
-          Question: {question}
-
-          Video observations:
-          {observations}
-
-          Answer the question using the observations.
-          If the evidence is insufficient, state that clearly.
-          """
-      )
-
-      return {
-          "filename": path.name,
-          "frames_analyzed": len(frames) // 2,
-          "batches_processed": len(observations),
-          "answer": response.content
-      }
-   except Exception as exc:
+    except Exception as exc:
         return tool_error("analyze_video", type(exc).__name__, str(exc))
-
-   finally:
+    finally:
         if cap is not None:
             cap.release()
    
@@ -273,24 +281,26 @@ def chess_best_move(fen:str)->dict:
    
 
 @tool
-def analyze_youtube(url:str,question:str)->dict:
-   """Analyze a YouTube video directly using Gemini when subtitles are unavailable or visual details are needed."""
-   try:
-      import os
-      from google import genai
-      from google.genai import types
+def analyze_youtube(url: str, question: str) -> dict:
+    """Analyze a YouTube video directly using Gemini when subtitles are unavailable or visual details are needed."""
+    try:
+        if gemini_client is None:
+            raise ValueError("GOOGLE_API_KEY is not configured")
 
-      client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
-      resp = client.models.generate_content(
-         model=os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
-         contents=[
-            types.Part(file_data=types.FileData(file_uri=url)),
-            question,
-         ],
-      )
-      return {"url": url, "answer": (getattr(resp, "text", None) or "").strip()}
-   except Exception as exc:
-      return tool_error("analyze_youtube", type(exc).__name__, str(exc))
+        resp = gemini_client.models.generate_content(
+            model=GEMINI_MODEL,
+            config={"temperature": 0},
+            contents=[
+                types.Part(file_data=types.FileData(file_uri=url)),
+                question,
+            ],
+        )
+        return {
+            "url": url,
+            "answer": (getattr(resp, "text", None) or "").strip(),
+        }
+    except Exception as exc:
+        return tool_error("analyze_youtube", type(exc).__name__, str(exc))
 
 
 MEDIA_TOOLS = [
