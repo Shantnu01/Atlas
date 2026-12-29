@@ -27,7 +27,7 @@ gemini_vision = ChatGoogleGenerativeAI(
     timeout=30,
 )
 
-mistral_fallback = ChatGroq(
+groq_fallback = ChatGroq(
     model="qwen/qwen3.8-27b",
     temperature=0,
     max_tokens=1024,
@@ -56,7 +56,7 @@ ollama_vision = ChatOpenAI(
 
 
 def get_llm() -> BaseChatModel:
-    return primary.with_fallbacks([mistral_fallback, ollama_llm])
+    return primary.with_fallbacks([groq_fallback, ollama_llm])
 
 
 def get_vision_llm() -> BaseChatModel:

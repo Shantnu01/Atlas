@@ -57,7 +57,7 @@
   <!-- ═══════════════════════════════════════════
        HEADER
        ═══════════════════════════════════════════ -->
-  <text x="56" y="64" class="font title">GAIA Research Agent Architecture</text>
+  <text x="56" y="64" class="font title">Atlas — Agent Architecture</text>
   <text x="56" y="90" class="font subtitle">LangGraph reasoning &amp; self-verification loop  ·  20 specialized tools  ·  Multi-provider LLM failover</text>
 
   <!-- Compact HF Scoring API badge (intentionally small, not the focus) -->
@@ -397,6 +397,6 @@
     <line x1="742" y1="8" x2="768" y2="8" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/>
     <text x="776" y="12" class="font legendText">Failover / dispatch</text>
 
-    <text x="1488" y="12" text-anchor="end" class="font" font-size="11.5" font-weight="600" fill="#94A3B8">GAIA Benchmark · LangGraph Agent</text>
+    <text x="1488" y="12" text-anchor="end" class="font" font-size="11.5" font-weight="600" fill="#94A3B8">Atlas · GAIA Benchmark · LangGraph</text>
   </g>
 </svg>

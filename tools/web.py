@@ -32,7 +32,7 @@ WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 WAYBACK_API = "https://archive.org/wayback/available"
 
 HEADERS = {
-    "User-Agent": "GAIAResearchAgent/1.0"
+    "User-Agent": "Atlas/1.0"
 }
 
 

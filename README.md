@@ -1,4 +1,4 @@
-# GAIA Agent (Atlas)
+# Atlas
 
 A **LangGraph**-based multi-tool AI agent built for the **GAIA benchmark** (Hugging Face Agents Course — Unit 4).
 
@@ -10,7 +10,7 @@ A **LangGraph**-based multi-tool AI agent built for the **GAIA benchmark** (Hugg
 
 ## Architecture
 
-![GAIA Research Agent Architecture](gaia_agent_linkedin.svg)
+![Atlas Architecture](docs/architecture.svg)
 
 ---
 
